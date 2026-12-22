@@ -1,0 +1,28 @@
+:root{--bege:#efe6d6;--branco:#fffdf9;--linha:#dccdb2;--cafe:#4a3b2a;--caramelo:#8a6a3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bege);color:var(--cafe);font:16px/1.5 system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+h1{font:600 1.8rem Georgia,serif;margin:0}
+h2{font:600 1.15rem Georgia,serif;margin:0 0 .75rem}
+section{background:var(--branco);border-radius:18px;padding:1.25rem;margin-top:1rem}
+.resumo{text-align:center}
+.prato{--p:0;width:13rem;height:13rem;margin:auto;border-radius:50%;padding:14px;
+  background:conic-gradient(var(--caramelo) calc(var(--p)*1%),var(--linha) 0)}
+.prato div{height:100%;border-radius:50%;background:var(--branco);display:flex;flex-direction:column;justify-content:center;border:12px double var(--bege)}
+.prato strong{font:600 2.6rem/1.1 Georgia,serif}
+label{display:block;margin-bottom:.75rem;text-align:left}
+input{display:block;width:100%;margin-top:.25rem;padding:.65rem;border:1px solid var(--linha);border-radius:10px;background:var(--branco);color:inherit;font:inherit}
+header input{width:auto}
+.linha{display:flex;justify-content:center;align-items:center;gap:.5rem}
+.linha input{width:6rem;margin:0}
+button,.botao{display:inline-block;background:var(--cafe);color:var(--branco);border:0;border-radius:10px;padding:.7rem 1.1rem;font:inherit;cursor:pointer;margin:0}
+.leve{background:var(--branco);color:var(--cafe);border:1px solid var(--linha)}
+:focus-visible,.botao:focus-within{outline:3px solid var(--caramelo);outline-offset:2px}
+details{margin-top:1rem}
+summary{cursor:pointer;margin-bottom:.75rem}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--linha)}
+li button{background:none;color:var(--caramelo);padding:.3rem}
+footer{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.25rem 0}

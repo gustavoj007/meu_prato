@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Prato</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Meu Prato</h1>
+    <input type="date" id="data" aria-label="Dia">
+  </header>
+
+  <section class="resumo">
+    <div id="prato" class="prato">
+      <div><strong id="total">0</strong><span>kcal</span></div>
+    </div>
+    <p id="restante"></p>
+    <p id="macros"></p>
+    <label class="linha">Meta diária (kcal) <input type="number" id="meta" min="1"></label>
+  </section>
+
+  <section>
+    <h2>Adicionar alimento</h2>
+    <label>Alimento <input id="alimento" list="lista" placeholder="Ex.: Arroz branco cozido"></label>
+    <datalist id="lista"></datalist>
+    <label>Quantidade (g) <input type="number" id="gramas" min="1" value="100"></label>
+    <button id="adicionar">Adicionar</button>
+    <p id="aviso" role="status"></p>
+
+    <details>
+      <summary>Cadastrar alimento novo (valores por 100 g)</summary>
+      <label>Nome <input id="nNome"></label>
+      <div class="grade">
+        <label>kcal <input type="number" id="nKcal" min="0"></label>
+        <label>Proteína <input type="number" id="nP" min="0"></label>
+        <label>Carbo <input type="number" id="nC" min="0"></label>
+        <label>Gordura <input type="number" id="nG" min="0"></label>
+      </div>
+      <button id="cadastrar">Cadastrar</button>
+    </details>
+  </section>
+
+  <section>
+    <h2>Refeições do dia</h2>
+    <ul id="itens"></ul>
+  </section>
+
+  <footer>
+    <button id="exportar" class="leve">Baixar backup (.json)</button>
+    <label class="leve botao">Restaurar backup <input type="file" id="importar" accept=".json" hidden></label>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
