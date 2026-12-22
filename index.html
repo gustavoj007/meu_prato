@@ -1,58 +1,152 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meu Prato</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-  <header>
-    <h1>Meu Prato</h1>
-    <input type="date" id="data" aria-label="Dia">
-  </header>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meu Prato</title>
+    <link rel="stylesheet" href="style.css?v=6" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Meu Prato</h1>
+        <input type="date" id="data" aria-label="Dia" />
+      </header>
+      <nav>
+        <button id="abaDiario" aria-pressed="true">Diário</button
+        ><button id="abaPainel" aria-pressed="false">Painel</button
+        ><button id="abaPerfil" aria-pressed="false">Meu perfil</button>
+      </nav>
+      <div id="diario">
+        <section class="resumo">
+          <div id="prato" class="prato">
+            <div><strong id="total">0</strong><span>kcal</span></div>
+          </div>
+          <p id="restante"></p>
+          <p id="macros"></p>
+          <label class="linha"
+            >Meta diária (kcal) <input type="number" id="meta" min="1"
+          /></label>
+        </section>
 
-  <section class="resumo">
-    <div id="prato" class="prato">
-      <div><strong id="total">0</strong><span>kcal</span></div>
-    </div>
-    <p id="restante"></p>
-    <p id="macros"></p>
-    <label class="linha">Meta diária (kcal) <input type="number" id="meta" min="1"></label>
-  </section>
+        <section>
+          <h2>Adicionar alimento</h2>
+          <label
+            >Alimento
+            <input
+              id="alimento"
+              type="search"
+              autocomplete="off"
+              placeholder="Digite parte do nome, ex.: frang"
+          /></label>
+          <ul id="opcoes"></ul>
+          <p id="escolhido" role="status"></p>
+          <label
+            >Quantidade (g)
+            <input type="number" id="gramas" min="1" value="100"
+          /></label>
+          <button id="adicionar">Confirmar</button>
+          <p id="aviso" role="status"></p>
 
-  <section>
-    <h2>Adicionar alimento</h2>
-    <label>Alimento <input id="alimento" list="lista" placeholder="Ex.: Arroz branco cozido"></label>
-    <datalist id="lista"></datalist>
-    <label>Quantidade (g) <input type="number" id="gramas" min="1" value="100"></label>
-    <button id="adicionar">Adicionar</button>
-    <p id="aviso" role="status"></p>
+          <details>
+            <summary>Não achou? Cadastrar pelo rótulo (por 100 g)</summary>
+            <label>Nome <input id="nNome" /></label>
+            <div class="grade">
+              <label>kcal <input type="number" id="nKcal" min="0" /></label>
+              <label>Proteína <input type="number" id="nP" min="0" /></label>
+              <label>Carbo <input type="number" id="nC" min="0" /></label>
+              <label>Gordura <input type="number" id="nG" min="0" /></label>
+            </div>
+            <button id="cadastrar">Cadastrar</button>
+          </details>
+        </section>
 
-    <details>
-      <summary>Cadastrar alimento novo (valores por 100 g)</summary>
-      <label>Nome <input id="nNome"></label>
-      <div class="grade">
-        <label>kcal <input type="number" id="nKcal" min="0"></label>
-        <label>Proteína <input type="number" id="nP" min="0"></label>
-        <label>Carbo <input type="number" id="nC" min="0"></label>
-        <label>Gordura <input type="number" id="nG" min="0"></label>
+        <section>
+          <h2>Refeições do dia</h2>
+          <ul id="itens"></ul>
+        </section>
       </div>
-      <button id="cadastrar">Cadastrar</button>
-    </details>
-  </section>
-
-  <section>
-    <h2>Refeições do dia</h2>
-    <ul id="itens"></ul>
-  </section>
-
-  <footer>
-    <button id="exportar" class="leve">Baixar backup (.json)</button>
-    <label class="leve botao">Restaurar backup <input type="file" id="importar" accept=".json" hidden></label>
-  </footer>
-</main>
-<script src="app.js"></script>
-</body>
+      <div id="perfil" hidden>
+        <section>
+          <h2>Minhas informações</h2>
+          <label
+            >Sexo (para a fórmula)<select id="sexo">
+              <option value="f">Feminino</option>
+              <option value="m">Masculino</option>
+            </select></label
+          >
+          <div class="grade">
+            <label>Idade <input type="number" id="idade" /></label>
+            <label>Peso (kg) <input type="number" id="peso" /></label>
+            <label>Altura (cm) <input type="number" id="altura" /></label>
+          </div>
+          <label
+            >Atividade<select id="atividade">
+              <option value="1.2">Sedentário</option>
+              <option value="1.375">Leve: 1 a 3 treinos por semana</option>
+              <option value="1.55">Moderada: 3 a 5 treinos</option>
+              <option value="1.725">Alta: 6 a 7 treinos</option>
+            </select></label
+          >
+          <label
+            >Objetivo<select id="objetivo">
+              <option value="emagrecer">Emagrecer</option>
+              <option value="gordura">Perder gordura (visando manter músculo)</option>
+              <option value="massa">Ganhar massa muscular</option>
+            </select></label
+          >
+          <label
+            ><select id="saude">
+              <option value="">Responda</option>
+              <option value="nao">Não</option>
+              <option value="sim">Sim</option>
+            </select>
+            Você está grávida ou amamentando, tem doença (diabetes, renal etc.)
+            ou já teve transtorno alimentar?</label
+          >
+          <button id="calcular">Calcular meu plano</button>
+        </section>
+        <section id="resultado" aria-live="polite" hidden></section>
+      </div>
+      <div id="painel" hidden>
+        <section>
+          <h2>Relatório do dia</h2>
+          <div id="relatorio"></div>
+        </section>
+        <section>
+          <h2>Últimos 7 dias</h2>
+          <div id="graficoKcal"></div>
+          <div id="semana"></div>
+        </section>
+        <section>
+          <h2>Meu peso</h2>
+          <label
+            >Peso na data escolhida no topo (kg)
+            <input
+              type="number"
+              id="novoPeso"
+              step="0.1"
+              min="30"
+              max="300"
+              inputmode="decimal"
+          /></label>
+          <button id="salvarPeso">Salvar peso</button>
+          <p id="progresso" role="status"></p>
+          <div id="graficoPeso"></div>
+          <ul id="pesos"></ul>
+        </section>
+      </div>
+      <footer>
+        <button id="exportar" class="leve">Baixar backup (.json)</button>
+        <label class="leve botao"
+          >Restaurar backup
+          <input type="file" id="importar" accept=".json" hidden
+        /></label>
+      </footer>
+    </main>
+    <script src="taco.js"></script>
+    <script src="app.js?v=6"></script>
+    <script src="perfil.js?v=7"></script>
+    <script src="painel.js?v=4"></script>
+  </body>
 </html>

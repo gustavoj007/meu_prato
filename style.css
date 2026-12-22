@@ -1,28 +1,359 @@
-:root{--bege:#efe6d6;--branco:#fffdf9;--linha:#dccdb2;--cafe:#4a3b2a;--caramelo:#8a6a3f}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bege);color:var(--cafe);font:16px/1.5 system-ui,sans-serif}
-main{max-width:30rem;margin:auto;padding:1rem}
-header{display:flex;justify-content:space-between;align-items:center;gap:1rem}
-h1{font:600 1.8rem Georgia,serif;margin:0}
-h2{font:600 1.15rem Georgia,serif;margin:0 0 .75rem}
-section{background:var(--branco);border-radius:18px;padding:1.25rem;margin-top:1rem}
-.resumo{text-align:center}
-.prato{--p:0;width:13rem;height:13rem;margin:auto;border-radius:50%;padding:14px;
-  background:conic-gradient(var(--caramelo) calc(var(--p)*1%),var(--linha) 0)}
-.prato div{height:100%;border-radius:50%;background:var(--branco);display:flex;flex-direction:column;justify-content:center;border:12px double var(--bege)}
-.prato strong{font:600 2.6rem/1.1 Georgia,serif}
-label{display:block;margin-bottom:.75rem;text-align:left}
-input{display:block;width:100%;margin-top:.25rem;padding:.65rem;border:1px solid var(--linha);border-radius:10px;background:var(--branco);color:inherit;font:inherit}
-header input{width:auto}
-.linha{display:flex;justify-content:center;align-items:center;gap:.5rem}
-.linha input{width:6rem;margin:0}
-button,.botao{display:inline-block;background:var(--cafe);color:var(--branco);border:0;border-radius:10px;padding:.7rem 1.1rem;font:inherit;cursor:pointer;margin:0}
-.leve{background:var(--branco);color:var(--cafe);border:1px solid var(--linha)}
-:focus-visible,.botao:focus-within{outline:3px solid var(--caramelo);outline-offset:2px}
-details{margin-top:1rem}
-summary{cursor:pointer;margin-bottom:.75rem}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:0 .75rem}
-ul{list-style:none;margin:0;padding:0}
-li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--linha)}
-li button{background:none;color:var(--caramelo);padding:.3rem}
-footer{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:1.25rem 0}
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Figtree:wght@400;500;600&display=swap");
+:root {
+  --bege: #f1e7d6;
+  --areia: #e3d3b8;
+  --branco: #fffdf9;
+  --cafe: #3f3022;
+  --suave: #7b6750;
+  --caramelo: #a8713d;
+  --oliva: #6f7a45;
+  --sombra: 0 10px 30px -18px #5c432866;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at 50% -10%,
+      var(--branco),
+      var(--bege) 45rem
+    )
+    var(--bege);
+  color: var(--cafe);
+  font:
+    16px/1.55 Figtree,
+    system-ui,
+    sans-serif;
+}
+main {
+  max-width: 62rem;
+  margin: auto;
+  padding: 1.25rem 1rem;
+}
+h1,
+h2,
+h3 {
+  font-family: Fraunces, Georgia, serif;
+  line-height: 1.2;
+}
+h1 {
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  font-weight: 650;
+  margin: 0;
+}
+h2 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin: 0 0 1rem;
+}
+h3 {
+  margin: 1.25rem 0 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--areia);
+  color: var(--caramelo);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+header input {
+  width: auto;
+  margin: 0;
+  border-radius: 99px;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+  max-width: 24rem;
+  margin: 1.25rem auto;
+  padding: 0.3rem;
+  background: var(--areia);
+  border-radius: 99px;
+  position: sticky;
+  top: 0.5rem;
+  z-index: 1;
+  box-shadow: var(--sombra);
+}
+nav button {
+  flex: 1;
+  border-radius: 99px;
+}
+nav [aria-pressed="false"] {
+  background: transparent;
+  color: var(--cafe);
+}
+
+section {
+  background: var(--branco);
+  border: 1px solid var(--areia);
+  border-radius: 24px;
+  padding: clamp(1.1rem, 4vw, 1.75rem);
+  margin-bottom: 1rem;
+  box-shadow: var(--sombra);
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+#perfil {
+  max-width: 36rem;
+  margin: auto;
+}
+
+.resumo {
+  text-align: center;
+  background: linear-gradient(var(--branco), #f8f0e1);
+}
+.prato {
+  --p: 0;
+  width: min(15rem, 70vw);
+  aspect-ratio: 1;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  padding: 14px;
+  background: conic-gradient(var(--oliva) calc(var(--p) * 1%), var(--areia) 0);
+  box-shadow: 0 20px 35px -20px #5c4328aa;
+}
+.prato div {
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(circle, #fff 56%, var(--bege) 57%, #fff 66%);
+}
+.prato strong {
+  font:
+    650 clamp(2.4rem, 11vw, 3.2rem)/1 Fraunces,
+    Georgia,
+    serif;
+}
+.prato span,
+#macros,
+summary {
+  color: var(--suave);
+}
+#restante {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.9rem;
+  text-align: left;
+  font-weight: 500;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  margin-top: 0.3rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--areia);
+  border-radius: 14px;
+  background: #fbf7ee;
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+}
+.linha {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+.linha input {
+  width: 7rem;
+  margin: 0;
+}
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0 0.75rem;
+  align-items: end;
+}
+
+button,
+.botao {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 2.9rem;
+  margin: 0;
+  padding: 0.6rem 1.3rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--cafe);
+  color: var(--branco);
+  font:
+    600 1rem Figtree,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+  transition:
+    filter 0.15s,
+    transform 0.1s;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button:active {
+  transform: scale(0.97);
+}
+#adicionar,
+#calcular {
+  width: 100%;
+  background: var(--caramelo);
+}
+:focus-visible,
+.botao:focus-within {
+  outline: 3px solid var(--oliva);
+  outline-offset: 2px;
+}
+#aviso:empty {
+  display: none;
+}
+details {
+  margin-top: 1.25rem;
+  border-top: 1px dashed var(--areia);
+  padding-top: 1rem;
+}
+summary {
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  background: var(--bege);
+  border-radius: 14px;
+}
+li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+li button {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.6rem;
+  background: transparent;
+  color: var(--caramelo);
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1rem 0 2rem;
+}
+.leve {
+  background: var(--branco);
+  color: var(--cafe);
+  border: 1px solid var(--areia);
+}
+
+@media (min-width: 48rem) {
+  #diario {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  #diario section {
+    margin: 0;
+  }
+  #diario section:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 30rem) {
+  footer > * {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+#painel {
+  max-width: 36rem;
+  margin: auto;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 0.75rem;
+  margin: 0.2rem 0 0.8rem;
+  accent-color: var(--oliva);
+}
+#progresso {
+  font-weight: 600;
+}
+.grafico {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 1rem;
+}
+.grafico polyline {
+  fill: none;
+  stroke: var(--caramelo);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.grafico circle {
+  fill: var(--branco);
+  stroke: var(--cafe);
+  stroke-width: 2;
+}
+.grafico text {
+  fill: var(--suave);
+  font-size: 11px;
+}
+#opcoes {
+  max-height: 16rem;
+  overflow-y: auto;
+}
+#opcoes li {
+  padding: 0;
+  margin-bottom: 0.35rem;
+}
+#opcoes button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  color: var(--cafe);
+  font-weight: 500;
+}
+#opcoes:not(:empty) {
+  margin-bottom: 0.9rem;
+}
+#escolhido {
+  color: var(--oliva);
+  font-weight: 600;
+}
+#escolhido:empty {
+  display: none;
+}
