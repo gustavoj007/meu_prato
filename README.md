@@ -19,7 +19,8 @@ App web de uso pessoal para registrar alimentação, calcular metas e acompanhar
 | `localStorage` + JSON | Armazenamento no navegador, sem servidor |
 | SVG | Gráficos de linha |
 | Google Fonts (Fraunces e Figtree) | Tipografia |
-| GitHub Pages | Hospedagem gratuita |
+| Content Security Policy | Restringe de onde a página carrega recursos |
+| Git e GitHub Pages | Versionamento e hospedagem gratuita |
 
 ## Arquivos
 
@@ -40,6 +41,30 @@ A ordem de carregamento no `index.html` importa: `taco.js`, `app.js`, `perfil.js
 2. Em **Settings > Pages**, escolha **Deploy from a branch**, `main`, `/ (root)`.
 3. Abra o endereço informado pelo GitHub.
 
+Para enviar alterações depois:
+
+```bash
+git add .
+git commit -m "Descreva a mudança"
+git push origin main
+```
+
+O aviso `LF will be replaced by CRLF` no Windows é só sobre quebras de linha e não impede o envio.
+
+**No celular:** abra o endereço do site e use "Adicionar à tela inicial" (Android) ou "Adicionar à Tela de Início" (iPhone).
+
+## Segurança
+
+O `index.html` tem uma Content Security Policy que aceita scripts apenas do próprio site e libera os estilos e as fontes do Google Fonts.
+
+- Ative a verificação em duas etapas no GitHub.
+- Não envie o backup `meu-prato.json` ao repositório nem coloque senhas ou chaves de API no código.
+- Restaure apenas backups seus. O app confere só o formato básico do arquivo.
+- Os dados no navegador não são criptografados.
+- Sites no mesmo endereço `usuario.github.io` compartilham o `localStorage`.
+
+Foi feita uma revisão do código, não um teste de invasão.
+
 ## Dados
 
 Tudo fica na chave `meuPrato` do `localStorage`:
@@ -54,7 +79,7 @@ Tudo fica na chave `meuPrato` do `localStorage`:
 }
 ```
 
-Os dados não sincronizam entre aparelhos e são apagados se você limpar o navegador. Faça backup com frequência.
+Os dados não sincronizam entre aparelhos e são apagados se você limpar o navegador. Faça backup com frequência, principalmente antes de mudar o endereço do site.
 
 ## Cálculos
 
