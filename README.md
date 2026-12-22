@@ -35,22 +35,6 @@ App web de uso pessoal para registrar alimentação, calcular metas e acompanhar
 
 A ordem de carregamento no `index.html` importa: `taco.js`, `app.js`, `perfil.js`, `painel.js`.
 
-## Como publicar
-
-1. Envie todos os arquivos para a raiz do repositório.
-2. Em **Settings > Pages**, escolha **Deploy from a branch**, `main`, `/ (root)`.
-3. Abra o endereço informado pelo GitHub.
-
-Para enviar alterações depois:
-
-```bash
-git add .
-git commit -m "Descreva a mudança"
-git push origin main
-```
-
-O aviso `LF will be replaced by CRLF` no Windows é só sobre quebras de linha e não impede o envio.
-
 **No celular:** abra o endereço do site e use "Adicionar à tela inicial" (Android) ou "Adicionar à Tela de Início" (iPhone).
 
 ## Segurança
